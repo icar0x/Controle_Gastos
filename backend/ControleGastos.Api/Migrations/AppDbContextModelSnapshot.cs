@@ -62,8 +62,9 @@ namespace ControleGastos.Api.Migrations
                     b.Property<Guid>("PessoaId")
                         .HasColumnType("uuid");
 
-                    b.Property<int>("Tipo")
-                        .HasColumnType("integer");
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<decimal>("Valor")
                         .HasColumnType("numeric");

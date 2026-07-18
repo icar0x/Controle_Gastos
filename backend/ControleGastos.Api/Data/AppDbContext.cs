@@ -23,6 +23,12 @@ public class AppDbContext : DbContext
             .HasForeignKey(t => t.PessoaId)
             .OnDelete(DeleteBehavior.Cascade);
 
+
+        modelBuilder.Entity<Transacao>()
+            .Property(t => t.Tipo)
+            .HasConversion<string>();
+      
+
         // Regra de negocio: valor da transacao sempre positivo
         modelBuilder.Entity<Transacao>()
             .ToTable(t => t.HasCheckConstraint("CK_Transacao_Valor_Positivo", "\"Valor\" > 0"));
